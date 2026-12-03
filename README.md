@@ -10,14 +10,16 @@ A series of Jupyter notebooks for learning matrices and logic with SymPy and sym
 
 レポジトリ: https://github.com/JRF-2018/smt_lecture_1
 
+マンガ紹介のページ (Manga intro pages): https://jrf-2018.github.io/smt_lecture_1/ （GitHub Pages、`docs/`）
+
 
 ## ファイル集
 
-  * 《[第1回 記号で計算する ―― SymPy 入門と ad − bc](ja/01_sympy_intro.ipynb)》 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JRF-2018/smt_lecture_1/blob/master/ja/01_sympy_intro.ipynb)（試作・表示のテスト中）
+  * 《[第1回 記号で計算する ―― SymPy 入門と ad − bc](ja/01_sympy_intro.ipynb)》 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JRF-2018/smt_lecture_1/blob/master/ja/01_sympy_intro.ipynb)（試作・表示のテスト中）［[マンガ紹介](https://jrf-2018.github.io/smt_lecture_1/ja/ep01.html)］
 
 ### English
 
-  * "[Episode 1. Computing with Symbols: an Introduction to SymPy and ad − bc](en/01_sympy_intro.ipynb)" [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JRF-2018/smt_lecture_1/blob/master/en/01_sympy_intro.ipynb) (prototype)
+  * "[Episode 1. Computing with Symbols: an Introduction to SymPy and ad − bc](en/01_sympy_intro.ipynb)" [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JRF-2018/smt_lecture_1/blob/master/en/01_sympy_intro.ipynb) (prototype) [[manga intro](https://jrf-2018.github.io/smt_lecture_1/en/ep01.html)]
 
 
 ## ライセンス
