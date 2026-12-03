@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ja">
+<title>sympy_matrix_tools で学ぶ 行列と論理</title>
+<link rel="self" type="application/atom+xml" href="https://jrf-2018.github.io/smt_lecture_1/ja/feed.xml"/>
+<link rel="alternate" type="text/html" href="https://jrf-2018.github.io/smt_lecture_1/"/>
+<id>https://jrf-2018.github.io/smt_lecture_1/ja/feed.xml</id>
+<updated>2026-12-03T00:00:00+09:00</updated>
+<author><name>JRF</name><uri>http://jrf.cocolog-nifty.com/statuses</uri></author>
+<entry>
+<title>第1回: AI の答え、どう信じる？ ―― 記号で計算する（SymPy 入門と ad − bc）</title>
+<link rel="alternate" type="text/html" href="https://jrf-2018.github.io/smt_lecture_1/ja/ep01.html"/>
+<id>https://jrf-2018.github.io/smt_lecture_1/ja/ep01.html</id>
+<published>2026-12-03T00:00:00+09:00</published>
+<updated>2026-12-03T00:00:00+09:00</updated>
+<summary>AI が数学を解く時代に、その答えをどう確かめるか。ジルパとジョルジュが SymPy で連立方程式を文字のまま解き、AI のまちがいを代入で見つける。全12回のシリーズの第1回（Jupyter ノートブック、Colab ですぐ動く）。</summary>
+<content type="html">&lt;p&gt;&lt;img src=&quot;https://jrf-2018.github.io/smt_lecture_1/img/ep01_card_ja.png&quot; alt=&quot;驚くジョルジュと、ノートパソコンで計算を確かめるジルパ。題「AI の答え、どう信じる？」&quot; width=&quot;1200&quot; height=&quot;630&quot;&gt;&lt;/p&gt;&lt;p&gt;AI が数学を解く時代に、その答えをどう確かめるか。ジルパとジョルジュが SymPy で連立方程式を文字のまま解き、AI のまちがいを代入で見つける。全12回のシリーズの第1回（Jupyter ノートブック、Colab ですぐ動く）。&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://jrf-2018.github.io/smt_lecture_1/ja/ep01.html&quot;&gt;AI の答え、どう信じる？ ―― 記号で計算する（SymPy 入門と ad − bc）&lt;/a&gt;&lt;/p&gt;</content>
+<link rel="enclosure" type="image/png" href="https://jrf-2018.github.io/smt_lecture_1/img/ep01_card_ja.png"/>
+</entry>
+</feed>

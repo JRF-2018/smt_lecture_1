@@ -10,7 +10,7 @@ A series of Jupyter notebooks for learning matrices and logic with SymPy and sym
 
 レポジトリ: https://github.com/JRF-2018/smt_lecture_1
 
-マンガ紹介のページ (Manga intro pages): https://jrf-2018.github.io/smt_lecture_1/ （GitHub Pages、`docs/`）
+マンガ紹介のページ (Manga intro pages): https://jrf-2018.github.io/smt_lecture_1/ （GitHub Pages、`docs/`。フィード / Feeds: [ja](https://jrf-2018.github.io/smt_lecture_1/ja/feed.xml), [en](https://jrf-2018.github.io/smt_lecture_1/en/feed.xml)）
 
 
 ## ファイル集
