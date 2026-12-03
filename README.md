@@ -6,7 +6,7 @@
 
 ジルパとジョルジュの掛け合いで、SymPy と [sympy_matrix_tools](https://github.com/JRF-2018/sympy_matrix_tools) を使いながら、行列と論理を学ぶ Jupyter ノートブックのシリーズです（全12回の予定）。「ちょっとできる中学生」から大学の入口までを目指します。毎週 1 回ずつ公開していく予定です。
 
-A series of Jupyter notebooks for learning matrices and logic with SymPy and sympy_matrix_tools (12 episodes planned). The English version will be in `en/`.
+A series of Jupyter notebooks for learning matrices and logic with SymPy and sympy_matrix_tools (12 episodes planned), with Jilpa and Jorge as guides. The English version is in `en/`.
 
 レポジトリ: https://github.com/JRF-2018/smt_lecture_1
 
@@ -14,6 +14,10 @@ A series of Jupyter notebooks for learning matrices and logic with SymPy and sym
 ## ファイル集
 
   * 《[第1回 記号で計算する ―― SymPy 入門と ad − bc](ja/01_sympy_intro.ipynb)》 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JRF-2018/smt_lecture_1/blob/master/ja/01_sympy_intro.ipynb)（試作・表示のテスト中）
+
+### English
+
+  * "[Episode 1. Computing with Symbols: an Introduction to SymPy and ad − bc](en/01_sympy_intro.ipynb)" [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JRF-2018/smt_lecture_1/blob/master/en/01_sympy_intro.ipynb) (prototype)
 
 
 ## ライセンス
