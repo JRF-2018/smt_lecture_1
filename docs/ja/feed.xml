@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ja">
 <title>sympy_matrix_tools で学ぶ 行列と論理</title>
 <link rel="self" type="application/atom+xml" href="https://jrf-2018.github.io/smt_lecture_1/ja/feed.xml"/>
-<link rel="alternate" type="text/html" href="https://jrf-2018.github.io/smt_lecture_1/"/>
+<link rel="alternate" type="text/html" href="https://jrf-2018.github.io/smt_lecture_1/ja/"/>
 <id>https://jrf-2018.github.io/smt_lecture_1/ja/feed.xml</id>
 <updated>2026-12-03T00:00:00+09:00</updated>
 <author><name>JRF</name><uri>http://jrf.cocolog-nifty.com/statuses</uri></author>
