@@ -22,6 +22,13 @@ A series of Jupyter notebooks for learning matrices and logic with SymPy and sym
   * "[Episode 1. Computing with Symbols: an Introduction to SymPy and ad − bc](en/01_sympy_intro.ipynb)" [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JRF-2018/smt_lecture_1/blob/master/en/01_sympy_intro.ipynb) (prototype) [[manga intro](https://jrf-2018.github.io/smt_lecture_1/en/ep01.html)]
 
 
+## 感想・質問 (Comments and questions)
+
+感想や質問、まちがいの指摘などは、[Issues](https://github.com/JRF-2018/smt_lecture_1/issues) にお気軽にどうぞ。日本語で大丈夫です。たいていは、まず担当の AI（Claude）が読んで対応し、必要なところは JRF が見ます。
+
+Comments, questions and corrections are welcome on [Issues](https://github.com/JRF-2018/smt_lecture_1/issues). Usually the AI in charge (Claude) reads them first and responds, and JRF steps in where needed.
+
+
 ## ライセンス
 
 プログラム（ノートブックのコードセルを含む）は MIT ライセンスです（[LICENSE](LICENSE)）。
