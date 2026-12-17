@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI の回転行列、どこがおかしい？ ―― 行列はベクトルを動かす | sympy_matrix_tools で学ぶ 行列と論理</title>
+<meta name="description" content="行列は「数の表」ではなく「ベクトルを動かす機械」。ジルパとジョルジュが拡大・回転を図で見て、AI のまちがった回転行列を一つの値で見破り、ad − bc が面積の倍率であることを証明する。全12回のシリーズの第2回（Jupyter ノートブック、Colab ですぐ動く）。">
+<link rel="canonical" href="https://jrf-2018.github.io/smt_lecture_1/ja/ep02.html">
+<link rel="alternate" hreflang="en" href="https://jrf-2018.github.io/smt_lecture_1/en/ep02.html">
+<link rel="alternate" type="application/atom+xml" title="sympy_matrix_tools で学ぶ 行列と論理 (Atom)" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI の回転行列、どこがおかしい？ ―― 行列はベクトルを動かす">
+<meta property="og:description" content="行列は「数の表」ではなく「ベクトルを動かす機械」。ジルパとジョルジュが拡大・回転を図で見て、AI のまちがった回転行列を一つの値で見破り、ad − bc が面積の倍率であることを証明する。全12回のシリーズの第2回（Jupyter ノートブック、Colab ですぐ動く）。">
+<meta property="og:url" content="https://jrf-2018.github.io/smt_lecture_1/ja/ep02.html">
+<meta property="og:image" content="https://jrf-2018.github.io/smt_lecture_1/img/ep02_card_ja.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="紙の正方形を回してみせるジルパと、驚くジョルジュ。題「AI の回転行列、どこがおかしい？」">
+<meta property="og:site_name" content="sympy_matrix_tools で学ぶ 行列と論理">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@jion_rockford">
+<meta name="twitter:title" content="AI の回転行列、どこがおかしい？ ―― 行列はベクトルを動かす">
+<meta name="twitter:description" content="行列は「数の表」ではなく「ベクトルを動かす機械」。ジルパとジョルジュが拡大・回転を図で見て、AI のまちがった回転行列を一つの値で見破り、ad − bc が面積の倍率であることを証明する。全12回のシリーズの第2回（Jupyter ノートブック、Colab ですぐ動く）。">
+<meta name="twitter:image" content="https://jrf-2018.github.io/smt_lecture_1/img/ep02_card_ja.png">
+<style>
+:root { --ink: #1d1d22; --sub: #5b5b66; --line: #e3e0da; --accent: #8a1f2b; --bg: #fffdf9; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+       font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif; line-height: 1.8; }
+main { max-width: 760px; margin: 0 auto; padding: 28px 20px 60px; }
+header .series { font-size: 14px; color: var(--sub); margin: 0; }
+header .series a { color: inherit; }
+h1 { font-size: 30px; line-height: 1.35; margin: 6px 0 4px; }
+.meta { font-size: 14px; color: var(--sub); margin-bottom: 22px; }
+.meta a { color: inherit; }
+h2 { font-size: 21px; margin: 38px 0 10px; padding-bottom: 4px; border-bottom: 2px solid var(--line); }
+.manga { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; }
+.lead { font-size: 17px; }
+.buttons { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 6px; }
+.btn { display: inline-block; padding: 10px 18px; border-radius: 999px; text-decoration: none; font-weight: 700;
+       border: 2px solid var(--accent); color: var(--accent); background: #fff; }
+.btn.primary { background: var(--accent); color: #fff; }
+ul, ol { padding-left: 1.4em; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+td { border-bottom: 1px solid var(--line); padding: 5px 6px; vertical-align: top; }
+td:first-child { width: 2.5em; color: var(--sub); }
+tr.now td { font-weight: 700; }
+details { background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 8px 14px; }
+details p { margin: 6px 0; }
+.who { font-weight: 700; }
+footer { margin-top: 40px; font-size: 13px; color: var(--sub); border-top: 1px solid var(--line); padding-top: 14px; }
+footer a { color: inherit; }
+.nb { white-space: nowrap; }
+@media (max-width: 520px) { h1 { font-size: 24px; } .lead { font-size: 16px; } }
+</style>
+</head>
+<body><main>
+<header>
+<p class="series"><a href="index.html">sympy_matrix_tools で学ぶ 行列と論理</a> — 第2回</p>
+<h1>AI の回転行列、どこがおかしい？ ―― 行列はベクトルを動かす</h1>
+<div class="meta">2026年12月17日 · 文責 JRF（補筆 Claude Opus 5.5） · <a href="../en/ep02.html">English</a></div>
+</header>
+<p class="lead">AI に回転行列を作ってもらったら、長さは変わらない。じゃあ、合っている？<br>第2回は、行列を「ベクトルを動かす機械」として見ます。<b>一つの検査に通っても安心しない</b>こと、<b>動かしてみれば一発</b>でわかることがある、という回です。</p>
+<a href="../img/ep02_manga_ja.jpg"><img class="manga" src="../img/ep02_manga_ja.jpg" alt="四コマ漫画「AI の回転行列、どこがおかしい？」。ジョルジュが AI に作ってもらった回転行列を見せる。長さは変わらないのでジョルジュは完璧だと思うが、ジルパが 90° で回してみると、左に回るはずが右に回る。sin の符号が逆だった。" width="1500" height="2789"></a>
+<div class="buttons">
+<a class="btn primary" href="https://github.com/JRF-2018/smt_lecture_1/blob/master/ja/02_matrix_transform.ipynb">ノートを GitHub で読む</a>
+<a class="btn" href="https://colab.research.google.com/github/JRF-2018/smt_lecture_1/blob/master/ja/02_matrix_transform.ipynb">Colab で開いて動かす</a>
+</div>
+
+<h2>この回でやること</h2>
+<p>前回は、連立方程式の答えの分母に ad − bc が出てくるのを見ました。今回は<b>行列</b>を「<b>ベクトルを動かす機械</b>」として見ます。</p>
+<ol>
+<li>行列とベクトルのかけ算が、前回の連立方程式の左辺そのものであることを見る。</li>
+<li>拡大・せん断・裏返し・回転を、図で見る。行列の<b>列</b>は「(1, 0) と (0, 1) の行き先」である。</li>
+<li>「AI がまちがえた回転行列」を、<b>一つの値を入れて</b>見破る。</li>
+<li>行列のかけ算は「続けて動かす」こと。だから AB ≠ BA になることがある。回転を続けると<b>三角関数の加法定理</b>が出てくる。</li>
+<li>行列式 ad − bc が「<b>面積の倍率</b>」であることを、乱数で確かめ、記号で証明する。</li>
+<li>行列で<b>画像を回す</b>プログラムを PyTorch で書き、PyTorch に元からある機能と突き合わせる。</li>
+</ol>
+<p>答え合わせがすぐにできる演習も 4 問あります。インストールはいりません。上の「Colab で開いて動かす」から、ブラウザだけで最後まで動かせます（Google のアカウントは要ります）。</p>
+
+<h2>持ち帰れるもの</h2>
+<ul>
+<li><b>行列は「(1, 0) と (0, 1) の行き先」を並べたもの</b>。列を見れば、何をする機械かがわかる。</li>
+<li>行列のかけ算は「続けて動かす」ことで、<b>右から順に</b>読む。順番を入れかえてよい（AB = BA）のは特別な場合だけ。</li>
+<li><b>行列式 ad − bc は面積の倍率</b>、符号は裏返ったかどうか。0 ならつぶれて逆回しできない。</li>
+<li>確かめ方は三つ。<b>一つの値で反例を探す</b>、<b>記号で一般に示す</b>、<b>別の方法と突き合わせる</b>。</li>
+</ul>
+
+<h2>このシリーズについて</h2>
+<p>「ちょっとできる中学生」が読んで、大学での議論に足が届くところまでを目指します。
+SymPy（数式処理）と、JRF が作ったライブラリ <a href="https://github.com/JRF-2018/sympy_matrix_tools">sympy_matrix_tools</a>
+（行列の導出を一歩ずつ検算する「導出台帳」と、一階述語論理の小さな証明器）を使い、行列と論理を一緒に学びます。
+matplotlib で図を描き、確かめた式を numpy や PyTorch のプログラムにもつなげます。毎週 1 回ずつ公開していく予定です。</p>
+
+<h2>マンガの台詞</h2>
+<details><summary>文字で読む</summary><p><span class="who">ジョルジュ</span>: AI に回転行列を作ってもらった！</p><p><span class="who">ジルパ</span>: どれどれ？</p><p><span class="who">ジョルジュ</span>: 完璧だろ？（AI の回転行列: R(θ) = [[cos θ, sin θ], [−sin θ, cos θ]]。長さは変わらない）</p><p><span class="who">ジルパ</span>: じゃあ、90° で回してみよう。</p><p><span class="who">ジルパ</span>: 左に回すはずが右に回ってる。sin の符号が逆だね。（(1, 0) が (0, −1) に行く）</p><p><span class="who">ジョルジュ</span>: 長さは合ってたのに！？</p><p><span class="who">ジルパ</span>: 一つの検査に通っても、安心しないこと。</p><p><span class="who">ジョルジュ</span>: 動かしてみりゃ一発だな。</p></details>
+<h2>シリーズの目次（予定）</h2>
+<table><tr class=""><td>1</td><td><a href="ep01.html">記号で計算する ―― SymPy 入門と ad − bc</a></td></tr><tr class="now"><td>2</td><td><a href="ep02.html">行列はベクトルを動かす</a></td></tr><tr class=""><td>3</td><td>フィボナッチを行列で数える</td></tr><tr class=""><td>4</td><td>導出台帳 ―― AI の計算を乱数で検算する</td></tr><tr class=""><td>5</td><td>「ならば」の正体 ―― 命題論理</td></tr><tr class=""><td>6</td><td>「すべて」と「ある」 ―― 述語論理</td></tr><tr class=""><td>7</td><td>公理から始める ―― 回転の群</td></tr><tr class=""><td>8</td><td>数学的帰納法 ―― 無限を有限の証明で</td></tr><tr class=""><td>9</td><td>行列に大小はあるか ―― 半正定値と楕円</td></tr><tr class=""><td>10</td><td>固有値と黄金比 ―― フィボナッチの一般項</td></tr><tr class=""><td>11</td><td>データに直線を引く ―― 最小二乗法</td></tr><tr class=""><td>12</td><td>何を証明し、何を信じたか</td></tr></table>
+<h2>感想・質問・まちがいの指摘</h2>
+<p>感想や質問、まちがいの指摘などは、GitHub の <a href="https://github.com/JRF-2018/smt_lecture_1/issues">Issues</a> にお気軽にどうぞ。日本語で大丈夫です。たいていは、まず担当の AI（Claude）が読んで対応し、必要なところは JRF が見ます。（Issue を書くには GitHub のアカウントが要ります。）</p>
+<footer>マンガの絵: Gemini（Nano Banana 2.1）。構成・台詞・本文の補筆: Claude Opus 5.5（Anthropic）。文責: JRF
+（<a href="http://jrf.cocolog-nifty.com/statuses/">jrf.cocolog-nifty.com</a>、X: @jion_rockford）。<br>
+ジルパは JRF のアバター。ジョルジュは、わんぱく（わんぱくなアトリエ）さんのアバター「リメイク・ケモミミ褐色しょた」を JRF が改変したもの（©わんぱくなアトリエ）。<br>
+プログラムは MIT ライセンス。文章・マンガ・図は特にライセンスを付けず、日本の著作権法と一般的な慣行に従います。
+詳しくは <a href="https://github.com/JRF-2018/smt_lecture_1">GitHub のレポジトリ</a>を。<br><a href="feed.xml">フィード（Atom）</a></footer>
+</main></body></html>

@@ -4,8 +4,18 @@
 <link rel="self" type="application/atom+xml" href="https://jrf-2018.github.io/smt_lecture_1/en/feed.xml"/>
 <link rel="alternate" type="text/html" href="https://jrf-2018.github.io/smt_lecture_1/en/"/>
 <id>https://jrf-2018.github.io/smt_lecture_1/en/feed.xml</id>
-<updated>2026-12-10T00:00:00+09:00</updated>
+<updated>2026-12-17T00:00:00+09:00</updated>
 <author><name>JRF</name><uri>http://jrf.cocolog-nifty.com/statuses</uri></author>
+<entry>
+<title>Episode 2: What&#x27;s Wrong with the AI&#x27;s Rotation Matrix? Matrices Move Vectors</title>
+<link rel="alternate" type="text/html" href="https://jrf-2018.github.io/smt_lecture_1/en/ep02.html"/>
+<id>https://jrf-2018.github.io/smt_lecture_1/en/ep02.html</id>
+<published>2026-12-17T00:00:00+09:00</published>
+<updated>2026-12-17T00:00:00+09:00</updated>
+<summary>A matrix is not a table of numbers but a machine that moves vectors. Jilpa and Jorge look at stretches and rotations, catch an AI&#x27;s wrong rotation matrix with a single value, and prove that ad − bc is the factor by which areas change. Episode 2 of a 12-part series (Jupyter notebook, runs in Colab).</summary>
+<content type="html">&lt;p&gt;&lt;img src=&quot;https://jrf-2018.github.io/smt_lecture_1/img/ep02_card_en.png&quot; alt=&quot;Jilpa turns a paper square while Jorge is surprised. Title: What&amp;#x27;s Wrong with the AI&amp;#x27;s Rotation Matrix?&quot; width=&quot;1200&quot; height=&quot;630&quot;&gt;&lt;/p&gt;&lt;p&gt;A matrix is not a table of numbers but a machine that moves vectors. Jilpa and Jorge look at stretches and rotations, catch an AI&amp;#x27;s wrong rotation matrix with a single value, and prove that ad − bc is the factor by which areas change. Episode 2 of a 12-part series (Jupyter notebook, runs in Colab).&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://jrf-2018.github.io/smt_lecture_1/en/ep02.html&quot;&gt;What&amp;#x27;s Wrong with the AI&amp;#x27;s Rotation Matrix? Matrices Move Vectors&lt;/a&gt;&lt;/p&gt;</content>
+<link rel="enclosure" type="image/png" href="https://jrf-2018.github.io/smt_lecture_1/img/ep02_card_en.png"/>
+</entry>
 <entry>
 <title>Episode 1: How Do You Trust an AI&#x27;s Answer? Computing with Symbols (an Introduction to SymPy and ad − bc)</title>
 <link rel="alternate" type="text/html" href="https://jrf-2018.github.io/smt_lecture_1/en/ep01.html"/>
