@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>そのパターン、どこまで続く？ ―― フィボナッチを行列で数える | sympy_matrix_tools で学ぶ 行列と論理</title>
+<meta name="description" content="800 年前のウサギの問題を行列のかけ算で解くと、フィボナッチ数が並ぶ。ジルパとジョルジュが「たくさん確かめた」が証明でないことを AI の主張の反例で見て、行列式からカッシーニの恒等式を証明し、「169 = 168」に見えるパズルを見破る。全12回のシリーズの第3回（Jupyter ノートブック、Colab ですぐ動く）。">
+<link rel="canonical" href="https://jrf-2018.github.io/smt_lecture_1/ja/ep03.html">
+<link rel="alternate" hreflang="en" href="https://jrf-2018.github.io/smt_lecture_1/en/ep03.html">
+<link rel="alternate" type="application/atom+xml" title="sympy_matrix_tools で学ぶ 行列と論理 (Atom)" href="feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="そのパターン、どこまで続く？ ―― フィボナッチを行列で数える">
+<meta property="og:description" content="800 年前のウサギの問題を行列のかけ算で解くと、フィボナッチ数が並ぶ。ジルパとジョルジュが「たくさん確かめた」が証明でないことを AI の主張の反例で見て、行列式からカッシーニの恒等式を証明し、「169 = 168」に見えるパズルを見破る。全12回のシリーズの第3回（Jupyter ノートブック、Colab ですぐ動く）。">
+<meta property="og:url" content="https://jrf-2018.github.io/smt_lecture_1/ja/ep03.html">
+<meta property="og:image" content="https://jrf-2018.github.io/smt_lecture_1/img/ep03_card_ja.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ノートパソコンの前で驚くジョルジュと、説明するジルパ。題「そのパターン、どこまで続く？」">
+<meta property="og:site_name" content="sympy_matrix_tools で学ぶ 行列と論理">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@jion_rockford">
+<meta name="twitter:title" content="そのパターン、どこまで続く？ ―― フィボナッチを行列で数える">
+<meta name="twitter:description" content="800 年前のウサギの問題を行列のかけ算で解くと、フィボナッチ数が並ぶ。ジルパとジョルジュが「たくさん確かめた」が証明でないことを AI の主張の反例で見て、行列式からカッシーニの恒等式を証明し、「169 = 168」に見えるパズルを見破る。全12回のシリーズの第3回（Jupyter ノートブック、Colab ですぐ動く）。">
+<meta name="twitter:image" content="https://jrf-2018.github.io/smt_lecture_1/img/ep03_card_ja.png">
+<style>
+:root { --ink: #1d1d22; --sub: #5b5b66; --line: #e3e0da; --accent: #8a1f2b; --bg: #fffdf9; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+       font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif; line-height: 1.8; }
+main { max-width: 760px; margin: 0 auto; padding: 28px 20px 60px; }
+header .series { font-size: 14px; color: var(--sub); margin: 0; }
+header .series a { color: inherit; }
+h1 { font-size: 30px; line-height: 1.35; margin: 6px 0 4px; }
+.meta { font-size: 14px; color: var(--sub); margin-bottom: 22px; }
+.meta a { color: inherit; }
+h2 { font-size: 21px; margin: 38px 0 10px; padding-bottom: 4px; border-bottom: 2px solid var(--line); }
+.manga { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; }
+.lead { font-size: 17px; }
+.buttons { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 6px; }
+.btn { display: inline-block; padding: 10px 18px; border-radius: 999px; text-decoration: none; font-weight: 700;
+       border: 2px solid var(--accent); color: var(--accent); background: #fff; }
+.btn.primary { background: var(--accent); color: #fff; }
+ul, ol { padding-left: 1.4em; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+td { border-bottom: 1px solid var(--line); padding: 5px 6px; vertical-align: top; }
+td:first-child { width: 2.5em; color: var(--sub); }
+tr.now td { font-weight: 700; }
+details { background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 8px 14px; }
+details p { margin: 6px 0; }
+.who { font-weight: 700; }
+footer { margin-top: 40px; font-size: 13px; color: var(--sub); border-top: 1px solid var(--line); padding-top: 14px; }
+footer a { color: inherit; }
+.nb { white-space: nowrap; }
+@media (max-width: 520px) { h1 { font-size: 24px; } .lead { font-size: 16px; } }
+</style>
+</head>
+<body><main>
+<header>
+<p class="series"><a href="index.html">sympy_matrix_tools で学ぶ 行列と論理</a> — 第3回</p>
+<h1>そのパターン、どこまで続く？ ―― フィボナッチを行列で数える</h1>
+<div class="meta">2026年12月24日 · 文責 JRF（補筆 Claude Opus 5.5） · <a href="../en/ep03.html">English</a></div>
+</header>
+<p class="lead">「n が 3 以上の素数なら、フィボナッチ数 Fₙ も素数」。F₃ = 2、F₅ = 5、F₇ = 13、F₁₁ = 89、F₁₃ = 233、F₁₇ = 1597……。AI はそう言います。<br>第3回は、行列を何回もかけてウサギを数えます。<b>何個続いても、それは証明ではない</b>、という回です。</p>
+<a href="../img/ep03_manga_ja.jpg"><img class="manga" src="../img/ep03_manga_ja.jpg" alt="四コマ漫画「そのパターン、どこまで続く？」。ジルパがウサギの問題を出し、行列 Q を 12 回かけて 377 組と答える。AI の「n が素数なら Fₙ も素数」を n = 19 で調べると、F₁₉ = 37 × 113 で素数ではなかった。" width="1500" height="2789"></a>
+<div class="buttons">
+<a class="btn primary" href="https://github.com/JRF-2018/smt_lecture_1/blob/master/ja/03_fibonacci_matrix.ipynb">ノートを GitHub で読む</a>
+<a class="btn" href="https://colab.research.google.com/github/JRF-2018/smt_lecture_1/blob/master/ja/03_fibonacci_matrix.ipynb">Colab で開いて動かす</a>
+</div>
+
+<h2>この回でやること</h2>
+<p>前回は、行列を「ベクトルを動かす機械」として見ました。今回は、その機械を<b>何回も続けて</b>使います。</p>
+<ol>
+<li>800 年前の本に出てくる<b>ウサギの問題</b>を、行列のかけ算で解く。</li>
+<li>行列 Q = [[1, 1], [1, 0]] を何乗かすると、成分に<b>フィボナッチ数</b>が並ぶことを見る。</li>
+<li>「1000 個確かめた」は証明ではないことを、<b>AI のもっともらしい主張</b>で見る。</li>
+<li>前回の det(AB) = det A det B から、<b>カッシーニの恒等式</b>を証明する。そして「169 = 168」に見えるパズルのからくりを、行列式で見破る。</li>
+<li>行列の 2 乗から<b>速いプログラム</b>を導き、numpy の数があふれるところで「どの計算を信じるか」を考える。</li>
+</ol>
+<p>答え合わせがすぐにできる演習も 4 問あります。インストールはいりません。上の「Colab で開いて動かす」から、ブラウザだけで最後まで動かせます（Google のアカウントは要ります）。</p>
+
+<h2>持ち帰れるもの</h2>
+<ul>
+<li><b>「来月の決まり」は行列になる</b>。決まりを何回もくり返すことは、行列を何乗かすることである。</li>
+<li><b>たくさん確かめても証明ではない</b>（F₁₉ の反例）。図で確かめたつもりでも、目は小さなずれを見逃す（169 = 168）。なぜ成り立つかを示すと（det(Qⁿ) = (det Q)ⁿ）、短く、しかも全部の場合に効く。</li>
+<li><b>確かめた式は、速いプログラムになる</b>（Q²ᵏ = (Qᵏ)²）。ただし、同じ式でも数の入れ物（int64、float、Python の整数）で答えが変わる。プログラムは別の方法と突き合わせる。</li>
+</ul>
+
+<h2>このシリーズについて</h2>
+<p>「ちょっとできる中学生」が読んで、大学での議論に足が届くところまでを目指します。
+SymPy（数式処理）と、JRF が作ったライブラリ <a href="https://github.com/JRF-2018/sympy_matrix_tools">sympy_matrix_tools</a>
+（行列の導出を一歩ずつ検算する「導出台帳」と、一階述語論理の小さな証明器）を使い、行列と論理を一緒に学びます。
+matplotlib で図を描き、確かめた式を numpy や PyTorch のプログラムにもつなげます。毎週 1 回ずつ公開していく予定です。</p>
+
+<h2>マンガの台詞</h2>
+<details><summary>文字で読む</summary><p><span class="who">ジルパ</span>: 一組のウサギは、1 年で何組になるでしょう？</p><p><span class="who">ジョルジュ</span>: ウサギの算数？</p><p><span class="who">ジルパ</span>: Q をかけると 1 か月。12 回で 377 組。</p><p><span class="who">ジョルジュ</span>: かけ算だけでフィボナッチ！</p><p><span class="who">ジルパ</span>: AI は「n が素数なら Fₙ も素数」って。n = 19 を見て。（F₁₉ = 4181 = 37 × 113）</p><p><span class="who">ジョルジュ</span>: 素数じゃない！？</p><p><span class="who">ジルパ</span>: 反例ひとつで崩れるの。</p><p><span class="who">ジョルジュ</span>: 何個続いても、証明じゃないのか……</p></details>
+<h2>シリーズの目次（予定）</h2>
+<table><tr class=""><td>1</td><td><a href="ep01.html">記号で計算する ―― SymPy 入門と ad − bc</a></td></tr><tr class=""><td>2</td><td><a href="ep02.html">行列はベクトルを動かす</a></td></tr><tr class="now"><td>3</td><td><a href="ep03.html">フィボナッチを行列で数える</a></td></tr><tr class=""><td>4</td><td>導出台帳 ―― AI の計算を乱数で検算する</td></tr><tr class=""><td>5</td><td>「ならば」の正体 ―― 命題論理</td></tr><tr class=""><td>6</td><td>「すべて」と「ある」 ―― 述語論理</td></tr><tr class=""><td>7</td><td>公理から始める ―― 回転の群</td></tr><tr class=""><td>8</td><td>数学的帰納法 ―― 無限を有限の証明で</td></tr><tr class=""><td>9</td><td>行列に大小はあるか ―― 半正定値と楕円</td></tr><tr class=""><td>10</td><td>固有値と黄金比 ―― フィボナッチの一般項</td></tr><tr class=""><td>11</td><td>データに直線を引く ―― 最小二乗法</td></tr><tr class=""><td>12</td><td>何を証明し、何を信じたか</td></tr></table>
+<h2>感想・質問・まちがいの指摘</h2>
+<p>感想や質問、まちがいの指摘などは、GitHub の <a href="https://github.com/JRF-2018/smt_lecture_1/issues">Issues</a> にお気軽にどうぞ。日本語で大丈夫です。たいていは、まず担当の AI（Claude）が読んで対応し、必要なところは JRF が見ます。（Issue を書くには GitHub のアカウントが要ります。）</p>
+<footer>マンガの絵: Gemini（Nano Banana 2.1）。構成・台詞・本文の補筆: Claude Opus 5.5（Anthropic）。文責: JRF
+（<a href="http://jrf.cocolog-nifty.com/statuses/">jrf.cocolog-nifty.com</a>、X: @jion_rockford）。<br>
+ジルパは JRF のアバター。ジョルジュは、わんぱく（わんぱくなアトリエ）さんのアバター「リメイク・ケモミミ褐色しょた」を JRF が改変したもの（©わんぱくなアトリエ）。<br>
+プログラムは MIT ライセンス。文章・マンガ・図は特にライセンスを付けず、日本の著作権法と一般的な慣行に従います。
+詳しくは <a href="https://github.com/JRF-2018/smt_lecture_1">GitHub のレポジトリ</a>を。<br><a href="feed.xml">フィード（Atom）</a></footer>
+</main></body></html>

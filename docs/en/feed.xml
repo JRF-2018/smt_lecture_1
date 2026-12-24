@@ -4,8 +4,18 @@
 <link rel="self" type="application/atom+xml" href="https://jrf-2018.github.io/smt_lecture_1/en/feed.xml"/>
 <link rel="alternate" type="text/html" href="https://jrf-2018.github.io/smt_lecture_1/en/"/>
 <id>https://jrf-2018.github.io/smt_lecture_1/en/feed.xml</id>
-<updated>2026-12-17T00:00:00+09:00</updated>
+<updated>2026-12-24T00:00:00+09:00</updated>
 <author><name>JRF</name><uri>http://jrf.cocolog-nifty.com/statuses</uri></author>
+<entry>
+<title>Episode 3: How Far Does the Pattern Go? Counting Fibonacci with Matrices</title>
+<link rel="alternate" type="text/html" href="https://jrf-2018.github.io/smt_lecture_1/en/ep03.html"/>
+<id>https://jrf-2018.github.io/smt_lecture_1/en/ep03.html</id>
+<published>2026-12-24T00:00:00+09:00</published>
+<updated>2026-12-24T00:00:00+09:00</updated>
+<summary>Solve an 800-year-old rabbit problem by multiplying matrices, and Fibonacci numbers appear. Jilpa and Jorge see from a counterexample to an AI&#x27;s claim that many checks are not a proof, prove Cassini&#x27;s identity from determinants, and see through a puzzle in which 169 = 168. Episode 3 of a 12-part series (Jupyter notebook, runs in Colab).</summary>
+<content type="html">&lt;p&gt;&lt;img src=&quot;https://jrf-2018.github.io/smt_lecture_1/img/ep03_card_en.png&quot; alt=&quot;Jorge is surprised in front of a laptop while Jilpa explains. Title: How Far Does the Pattern Go?&quot; width=&quot;1200&quot; height=&quot;630&quot;&gt;&lt;/p&gt;&lt;p&gt;Solve an 800-year-old rabbit problem by multiplying matrices, and Fibonacci numbers appear. Jilpa and Jorge see from a counterexample to an AI&amp;#x27;s claim that many checks are not a proof, prove Cassini&amp;#x27;s identity from determinants, and see through a puzzle in which 169 = 168. Episode 3 of a 12-part series (Jupyter notebook, runs in Colab).&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://jrf-2018.github.io/smt_lecture_1/en/ep03.html&quot;&gt;How Far Does the Pattern Go? Counting Fibonacci with Matrices&lt;/a&gt;&lt;/p&gt;</content>
+<link rel="enclosure" type="image/png" href="https://jrf-2018.github.io/smt_lecture_1/img/ep03_card_en.png"/>
+</entry>
 <entry>
 <title>Episode 2: What&#x27;s Wrong with the AI&#x27;s Rotation Matrix? Matrices Move Vectors</title>
 <link rel="alternate" type="text/html" href="https://jrf-2018.github.io/smt_lecture_1/en/ep02.html"/>

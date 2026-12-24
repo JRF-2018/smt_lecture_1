@@ -15,11 +15,13 @@ A series of Jupyter notebooks for learning matrices and logic with SymPy and sym
 
   * 《[第1回 記号で計算する ―― SymPy 入門と ad − bc](ja/01_sympy_intro.ipynb)》 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JRF-2018/smt_lecture_1/blob/master/ja/01_sympy_intro.ipynb)［[マンガ紹介](https://jrf-2018.github.io/smt_lecture_1/ja/ep01.html)］
   * 《[第2回 行列はベクトルを動かす](ja/02_matrix_transform.ipynb)》 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JRF-2018/smt_lecture_1/blob/master/ja/02_matrix_transform.ipynb)［[マンガ紹介](https://jrf-2018.github.io/smt_lecture_1/ja/ep02.html)］
+  * 《[第3回 フィボナッチを行列で数える](ja/03_fibonacci_matrix.ipynb)》 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JRF-2018/smt_lecture_1/blob/master/ja/03_fibonacci_matrix.ipynb)［[マンガ紹介](https://jrf-2018.github.io/smt_lecture_1/ja/ep03.html)］
 
 ### English
 
   * "[Episode 1. Computing with Symbols: an Introduction to SymPy and ad − bc](en/01_sympy_intro.ipynb)" [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JRF-2018/smt_lecture_1/blob/master/en/01_sympy_intro.ipynb) [[manga intro](https://jrf-2018.github.io/smt_lecture_1/en/ep01.html)]
   * "[Episode 2. Matrices Move Vectors](en/02_matrix_transform.ipynb)" [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JRF-2018/smt_lecture_1/blob/master/en/02_matrix_transform.ipynb) [[manga intro](https://jrf-2018.github.io/smt_lecture_1/en/ep02.html)]
+  * "[Episode 3. Counting Fibonacci with Matrices](en/03_fibonacci_matrix.ipynb)" [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JRF-2018/smt_lecture_1/blob/master/en/03_fibonacci_matrix.ipynb) [[manga intro](https://jrf-2018.github.io/smt_lecture_1/en/ep03.html)]
 
 
 ## 感想・質問 (Comments and questions)
